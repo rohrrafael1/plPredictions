@@ -1,2 +1,55 @@
-# plPredictions
-Automated tool based on probability modelling that should predict Premier League soccer matches outcomes based on past data, logistic regression, and poisson modelling
+# Premier League Predictions
+
+A personal research project estimating Premier League home-win, draw, and away-win probabilities from historical match results. The complete implementation combines multinomial logistic regression with a regularized Poisson goal model and an offline matchup dashboard.
+
+## Current status
+
+This repository is being published in reviewed stages from an existing implementation. The current stage contains project documentation, environment requirements, data attribution, and repository housekeeping. **Prediction scripts, datasets, trained models, and the dashboard are not included yet.** Installing the dependencies does not produce a working predictor at this stage.
+
+The remaining stages introduce data ingestion, chronological features, logistic regression and baselines, the Poisson model, ensemble evaluation, and the dashboard. Each stage will document the commands that are actually available.
+
+## Modeling approach
+
+- Logistic regression estimates match-outcome probabilities using Elo difference, recent scoring and points form, venue form, Premier League rest days, and prior league experience.
+- The Poisson component estimates team goal rates from attack and defence effects, home advantage, recency weighting, and regularization. Score probabilities assume independent home and away goal counts.
+- The saved implementation selected a 50/50 probability blend using earlier validation seasons. Exact-score and goal-total outputs come from the Poisson component alone, so they need not agree exactly with the blended outcome probabilities. Predicted goal totals are not shot-based xG statistics.
+
+## Evaluation design
+
+The saved implementation uses 2023/24 and 2024/25 for validation and 2025/26 for a held-out, monthly walk-forward evaluation. Model settings are selected on validation data before test metrics are computed. Models refit using earlier dates only; all matches on a given date receive features before that day's results update team history. Feature scaling is fitted only on training rows.
+
+The evaluation and prediction exports will be published with the evaluation stage. They have not been reproduced from this partial repository. Subsequent experiments informed by the already-inspected test results must be identified as exploratory rather than presented as a new untouched holdout.
+
+## Data freshness and limitations
+
+The original November 10, 2026 snapshot contains completed results only through **September 20, 2026**. It is a historical snapshot, not a current live forecasting service. A fresh download may contain different data; offline reproduction will require the original snapshot.
+
+The approach does not include injuries, lineups, transfers, cup matches, shot-based xG, or bookmaker odds. Promoted clubs have limited comparable league history. In the saved evaluation, no draw was the highest-probability outcome, although each match received a nonzero draw probability. Exact-score outputs were not separately backtested, and there is no demonstrated betting-profit claim.
+
+## Environment preparation
+
+Python 3.12 is the intended environment. From the repository root:
+
+```sh
+python -m venv .venv
+```
+
+On Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+On macOS or Linux:
+
+```sh
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+The pinned versions record the original implementation's environment. A fresh installation has not yet been verified for this publication. The final stage will include a clean-environment reproduction check. No local app installation or machine-specific library path is required by these instructions.
+
+## Data attribution and licensing
+
+Match data originates from [OpenFootball's football.json archive](https://github.com/openfootball/football.json). The source dataset is distributed under CC0-1.0; its supplied terms are preserved in [DATA_LICENSE.md](DATA_LICENSE.md). See [DATA_SOURCES.md](DATA_SOURCES.md) for provenance and snapshot details.
+
+The data dedication applies to the source dataset. A license for this project's code has not yet been selected. This personal research project is not affiliated with the Premier League.
