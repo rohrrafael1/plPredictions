@@ -1,0 +1,3 @@
+# Preserve upstream snapshot bytes and their SHA-256 hashes on every platform.
+data/raw/** -text
+data/matches.csv -text

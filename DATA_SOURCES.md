@@ -10,7 +10,9 @@
 - Snapshot report date: November 10, 2026.
 - Last completed result in that snapshot: September 20, 2026.
 
-The original package records 6,130 completed matches. Raw data, retrieval timestamps, checksums, and normalized rows will be introduced with the data stage; they are not shipped in the current documentation stage.
+The included snapshot records 6,130 completed matches. `data/raw/` contains 17 original season JSON files and the source license; `data/matches.csv` contains normalized results and fixtures; `data/manifest.json` records source URLs, retrieval timestamps and SHA-256 checksums. The manifest timestamps were supplied with the original package and are not independently verified records of upstream publication time.
+
+`python -m unittest -v test_data` verifies each raw season checksum and reconciles the normalized snapshot with those season files. `python download_data.py --offline --as-of 2026-11-10` rebuilds the historical data without network access. Future refreshes record the actual fetch time; cached files retain a prior retrieval time only if their checksum matches the previous manifest, otherwise the time is unknown (`null`). Local modification times are not treated as retrieval evidence.
 
 The England text archive was also consulted when investigating incomplete current-season coverage:
 https://github.com/openfootball/england/blob/master/2026-27/1-premierleague.txt

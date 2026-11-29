@@ -4,9 +4,9 @@ A personal research project estimating Premier League home-win, draw, and away-w
 
 ## Current status
 
-This repository is being published in reviewed stages from an existing implementation. The current stage contains project documentation, environment requirements, data attribution, and repository housekeeping. **Prediction scripts, datasets, trained models, and the dashboard are not included yet.** Installing the dependencies does not produce a working predictor at this stage.
+This repository is being published in reviewed stages from an existing implementation. The current stage includes the data downloader, the original raw season snapshots and normalized dataset, provenance records, and nine data checks. **Feature construction, prediction scripts, trained models, and the dashboard are not included yet.** This stage prepares data; it does not yet produce predictions.
 
-The remaining stages introduce data ingestion, chronological features, logistic regression and baselines, the Poisson model, ensemble evaluation, and the dashboard. Each stage will document the commands that are actually available.
+The remaining stages introduce chronological features, logistic regression and baselines, the Poisson model, ensemble evaluation, and the dashboard. Each stage will document the commands that are actually available.
 
 ## Modeling approach
 
@@ -47,6 +47,27 @@ On macOS or Linux:
 ```
 
 The pinned versions record the original implementation's environment. A fresh installation has not yet been verified for this publication. The final stage will include a clean-environment reproduction check. No local app installation or machine-specific library path is required by these instructions.
+
+## Prepare and verify data
+
+After installing dependencies, use your environment's Python to run these commands from the repository root (Windows: `.\.venv\Scripts\python.exe`; macOS/Linux: `.venv/bin/python`):
+
+```sh
+python -m unittest -v test_data
+python download_data.py --offline --as-of 2026-11-10
+```
+
+The first command checks parsing, missing results, duplicate/invalid inputs, offline behavior, source checksums, and agreement between raw snapshots and normalized rows. The second rebuilds `data/matches.csv` from the included raw snapshots without accessing the network. It also writes `data/manifest.json`, retaining recorded retrieval timestamps for unchanged source files. Both commands were checked with Python 3.12 and pandas 3.0.1; a fresh full dependency installation remains pending.
+
+To fetch the current upstream archive instead:
+
+```sh
+python download_data.py --refresh
+```
+
+Refreshing replaces the raw snapshots and changes the historical input. Preserve a copy or use `--data-dir` to choose a separate data directory before comparing with the saved evaluation. With neither `--offline` nor `--refresh`, existing season files are reused and missing files are downloaded. Unreported scores, including past-dated fixtures, remain missing; results after `--as-of` are excluded from completed outcomes. A historical cutoff does not reconstruct original publication timestamps.
+
+The snapshot-specific test expects the included November 10 archive; it intentionally needs updating or an explicit historical copy if you replace that archive. The original snapshot contains 6,130 completed matches through September 20, 2026.
 
 ## Data attribution and licensing
 
