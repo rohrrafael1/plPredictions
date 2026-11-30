@@ -4,9 +4,9 @@ A personal research project estimating Premier League home-win, draw, and away-w
 
 ## Current status
 
-This repository is being published in reviewed stages from an existing implementation. The current stage includes the data downloader, the original raw season snapshots and normalized dataset, provenance records, and nine data checks. **Feature construction, prediction scripts, trained models, and the dashboard are not included yet.** This stage prepares data; it does not yet produce predictions.
+This repository is being published in reviewed stages from an existing implementation. The current stage includes the data downloader, original season snapshots and normalized dataset, provenance records, chronological Elo and form features, and 18 data/feature checks. **Model fitting, match predictions, trained models, and the dashboard are not included yet.** This stage prepares data and features; it does not yet produce outcome probabilities.
 
-The remaining stages introduce chronological features, logistic regression and baselines, the Poisson model, ensemble evaluation, and the dashboard. Each stage will document the commands that are actually available.
+The remaining stages introduce logistic regression and baselines, the Poisson model, ensemble evaluation, and the dashboard. Each stage will document the commands that are actually available.
 
 ## Modeling approach
 
@@ -68,6 +68,21 @@ python download_data.py --refresh
 Refreshing replaces the raw snapshots and changes the historical input. Preserve a copy or use `--data-dir` to choose a separate data directory before comparing with the saved evaluation. With neither `--offline` nor `--refresh`, existing season files are reused and missing files are downloaded. Unreported scores, including past-dated fixtures, remain missing; results after `--as-of` are excluded from completed outcomes. A historical cutoff does not reconstruct original publication timestamps.
 
 The snapshot-specific test expects the included November 10 archive; it intentionally needs updating or an explicit historical copy if you replace that archive. The original snapshot contains 6,130 completed matches through September 20, 2026.
+
+## Build chronological features
+
+After preparing the environment, run:
+
+```sh
+python features.py --as-of 2026-11-10 --output work/features.csv
+python -m unittest -v test_data test_features
+```
+
+As above, replace `python` with your environment's Python executable. The exporter reads `data/matches.csv`, keeps completed results on or before the cutoff, and writes sorted match metadata plus 11 pre-match feature columns. The included snapshot produces 6,130 rows through September 20, 2026. Output under `work/` is ignored by Git. `--input` accepts a different normalized dataset.
+
+The exported CSV includes actual goals and outcomes as historical metadata/labels. They are **not input features**. Use the explicit `FEATURE_COLUMNS` list from `features.py` when fitting a model; do not fit on every column in the exported CSV. No scaler or prediction model is fitted by this command.
+
+See [FEATURES.md](FEATURES.md) for feature meanings, initialization, update rules, and the programmatic API. Tests cover changing future results, same-day isolation, input-order invariance, independent future scenarios, invalid inputs, and snapshot consistency. The feature values were also compared with the original implementation and matched exactly on all 6,130 completed matches. This validates feature chronology; it does not reconstruct upstream publication timestamps or establish model accuracy.
 
 ## Data attribution and licensing
 
