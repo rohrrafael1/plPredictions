@@ -4,9 +4,9 @@ A personal research project estimating Premier League home-win, draw, and away-w
 
 ## Current status
 
-This repository is being published in reviewed stages from an existing implementation. The current stage includes the data downloader, original season snapshots and normalized dataset, provenance records, chronological Elo and form features, and 18 data/feature checks. **Model fitting, match predictions, trained models, and the dashboard are not included yet.** This stage prepares data and features; it does not yet produce outcome probabilities.
+This repository is being published in reviewed stages from an existing implementation. The current stage includes historical data and provenance, chronological Elo/form features, a trainable logistic outcome model, Elo-only and historical-frequency baselines, and data/feature/model checks. **The Poisson component, ensemble evaluation, and dashboard are not included yet.** Logistic-only probabilities can now be generated for independent future fixtures.
 
-The remaining stages introduce logistic regression and baselines, the Poisson model, ensemble evaluation, and the dashboard. Each stage will document the commands that are actually available.
+The remaining stages introduce the Poisson model, ensemble evaluation, and the dashboard. Each stage will document the commands that are actually available.
 
 ## Modeling approach
 
@@ -83,6 +83,27 @@ As above, replace `python` with your environment's Python executable. The export
 The exported CSV includes actual goals and outcomes as historical metadata/labels. They are **not input features**. Use the explicit `FEATURE_COLUMNS` list from `features.py` when fitting a model; do not fit on every column in the exported CSV. No scaler or prediction model is fitted by this command.
 
 See [FEATURES.md](FEATURES.md) for feature meanings, initialization, update rules, and the programmatic API. Tests cover changing future results, same-day isolation, input-order invariance, independent future scenarios, invalid inputs, and snapshot consistency. The feature values were also compared with the original implementation and matched exactly on all 6,130 completed matches. This validates feature chronology; it does not reconstruct upstream publication timestamps or establish model accuracy.
+
+## Train logistic regression and baselines
+
+Using your environment's Python, run:
+
+```sh
+python logistic_model.py --as-of 2026-11-10 --output work/logistic.joblib
+python -m unittest -v test_data test_features test_logistic
+```
+
+This fits an Elo-plus-form multinomial logistic model, an Elo-only logistic baseline, and an add-one-smoothed outcome-frequency baseline. It saves a local snapshot with team history. The first two seasons initialize features; parameter fitting begins in 2012/13. This command uses inherited settings (`C=0.1`, 1,460-day half-life for the full model; `C=1`, the same half-life for Elo-only). It does **not** rerun validation, select settings, or evaluate historical predictive accuracy. The models are snapshots, separate from the ensemble evaluation to be published later.
+
+To also predict a fixture CSV with `date,season,home,away` columns:
+
+```sh
+python logistic_model.py --as-of 2026-11-10 --fixtures my-fixtures.csv --predictions work/logistic_predictions.csv
+```
+
+Use canonical team names from `data/matches.csv`, season labels such as `2026-27`, and dates strictly after the fitting date. Unknown clubs receive initialized feature values and are flagged in the output. Each fixture is an independent scenario; predictions do not simulate intermediate results. Output includes home/draw/away probabilities for each model, not goal forecasts. The included data remains stale at September 20, 2026 even when the fitting date is later.
+
+See [LOGISTIC_MODEL.md](LOGISTIC_MODEL.md) for fitting details and API contracts. Saved joblib files use pickle-based serialization; load only files you trust. Generated models and example predictions stay under the ignored `work/` directory.
 
 ## Data attribution and licensing
 
