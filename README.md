@@ -4,9 +4,9 @@ A personal research project estimating Premier League home-win, draw, and away-w
 
 ## Current status
 
-This repository is being published in reviewed stages from an existing implementation. The current stage includes historical data and provenance, chronological Elo/form features, a trainable logistic outcome model, Elo-only and historical-frequency baselines, and data/feature/model checks. **The Poisson component, ensemble evaluation, and dashboard are not included yet.** Logistic-only probabilities can now be generated for independent future fixtures.
+This repository is being published in reviewed stages from an existing implementation. The current stage includes historical data and provenance, chronological Elo/form features, trainable logistic and Poisson components, Elo-only and historical-frequency baselines, and automated checks. Both components can produce probabilities for independent future fixtures; Poisson also produces goal and score forecasts. **The ensemble evaluation and dashboard are not included yet.**
 
-The remaining stages introduce the Poisson model, ensemble evaluation, and the dashboard. Each stage will document the commands that are actually available.
+The remaining stages introduce ensemble evaluation and the dashboard. Each stage will document the commands that are actually available.
 
 ## Modeling approach
 
@@ -104,6 +104,25 @@ python logistic_model.py --as-of 2026-11-10 --fixtures my-fixtures.csv --predict
 Use canonical team names from `data/matches.csv`, season labels such as `2026-27`, and dates strictly after the fitting date. Unknown clubs receive initialized feature values and are flagged in the output. Each fixture is an independent scenario; predictions do not simulate intermediate results. Output includes home/draw/away probabilities for each model, not goal forecasts. The included data remains stale at September 20, 2026 even when the fitting date is later.
 
 See [LOGISTIC_MODEL.md](LOGISTIC_MODEL.md) for fitting details and API contracts. Saved joblib files use pickle-based serialization; load only files you trust. Generated models and example predictions stay under the ignored `work/` directory.
+
+## Train the Poisson goal model
+
+Using your environment's Python, run:
+
+```sh
+python train_poisson.py --as-of 2026-11-10 --output work/poisson.joblib
+python -m unittest -v test_data test_features test_logistic test_poisson
+```
+
+To also forecast a CSV with `date,season,home,away` columns:
+
+```sh
+python train_poisson.py --as-of 2026-11-10 --fixtures my-fixtures.csv --predictions work/poisson_predictions.csv
+```
+
+Dates must be strictly after the saved fitting date. The output includes home/draw/away probabilities, expected goal totals, a modal scoreline and its probability, both-teams-to-score probability, over-2.5-goals probability, and unknown-club flags. These outputs come only from Poisson; they are not the ensemble or shot-based xG. Unknown clubs use league-average attack/defence effects. The inherited snapshot settings are a 365-day half-life and ridge penalty of 0.005; no validation search or backtest is performed by this command.
+
+See [POISSON_MODEL.md](POISSON_MODEL.md) for equations, interfaces, and limitations. Goal counts are assumed independent. Scoreline and goal-total accuracy has not been separately evaluated. The included data cutoff remains September 20, 2026. Generated files stay under ignored `work/`; load only trusted joblib files.
 
 ## Data attribution and licensing
 
