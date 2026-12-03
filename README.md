@@ -4,9 +4,9 @@ A personal research project estimating Premier League home-win, draw, and away-w
 
 ## Current status
 
-This repository is being published in reviewed stages from an existing implementation. The current stage includes historical data and provenance, chronological Elo/form features, trainable logistic and Poisson components, Elo-only and historical-frequency baselines, and automated checks. Both components can produce probabilities for independent future fixtures; Poisson also produces goal and score forecasts. **The ensemble evaluation and dashboard are not included yet.**
+This repository is being published in reviewed stages from an existing implementation. It now includes data and provenance, chronological features, logistic and Poisson models, baselines, the combined ensemble, monthly walk-forward evaluation, and exported historical predictions. **The dashboard is planned for the final publication stage.**
 
-The remaining stages introduce ensemble evaluation and the dashboard. Each stage will document the commands that are actually available.
+See [EVALUATION.md](EVALUATION.md) for reproduction commands, chronology, results, and limitations. The original historical experiment has been reproduced; these are not new untouched test results.
 
 ## Modeling approach
 
@@ -16,9 +16,13 @@ The remaining stages introduce ensemble evaluation and the dashboard. Each stage
 
 ## Evaluation design
 
+Run `python train.py --as-of 2026-11-10` using the pinned environment and included snapshot to reproduce validation selection, monthly held-out predictions, report exports, and a local saved ensemble. Run all checks with `python -m unittest -v test_data test_features test_logistic test_poisson tests test_evaluation`. Generated models are ignored by Git; reports are included for inspection.
+
+The regenerated selection, metrics, and all 380 held-out prediction rows match the original package. The ensemble achieved 184/380 correct outcomes (48.42%), versus 182/380 (47.89%) for Elo-only and 162/380 (42.63%) for historical frequencies. Ensemble log loss was 1.02368. Its advantage over Elo-only is small; no statistical superiority or market edge is established. Draw recall was zero. All 56 checks passed across the existing suites and new walk-forward checks.
+
 The saved implementation uses 2023/24 and 2024/25 for validation and 2025/26 for a held-out, monthly walk-forward evaluation. Model settings are selected on validation data before test metrics are computed. Models refit using earlier dates only; all matches on a given date receive features before that day's results update team history. Feature scaling is fitted only on training rows.
 
-The evaluation and prediction exports will be published with the evaluation stage. They have not been reproduced from this partial repository. Subsequent experiments informed by the already-inspected test results must be identified as exploratory rather than presented as a new untouched holdout.
+Evaluation and prediction exports are in `reports/`. Subsequent experiments informed by the already-inspected test results must be identified as exploratory rather than presented as a new untouched holdout. Exact scores and goal totals have not been separately backtested.
 
 ## Data freshness and limitations
 

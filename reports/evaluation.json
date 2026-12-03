@@ -1,0 +1,178 @@
+{
+  "validation_seasons": [
+    "2023-24",
+    "2024-25"
+  ],
+  "test_season": "2025-26",
+  "selected_model": "Ensemble (50% logistic / 50% Poisson)",
+  "metrics": [
+    {
+      "model": "Ensemble (50% logistic / 50% Poisson)",
+      "n": 380,
+      "accuracy": 0.4842105263157895,
+      "log_loss": 1.0236805795716113,
+      "brier": 0.6147937620826122,
+      "draw_recall": 0.0
+    },
+    {
+      "model": "Historical outcome frequency",
+      "n": 380,
+      "accuracy": 0.4263157894736842,
+      "log_loss": 1.0831604018249843,
+      "brier": 0.6555385304656245,
+      "draw_recall": 0.0
+    },
+    {
+      "model": "Elo-only logistic",
+      "n": 380,
+      "accuracy": 0.4789473684210526,
+      "log_loss": 1.0260940736464663,
+      "brier": 0.6173214844776379,
+      "draw_recall": 0.0
+    },
+    {
+      "model": "Elo + recent form",
+      "n": 380,
+      "accuracy": 0.4842105263157895,
+      "log_loss": 1.0248745786522462,
+      "brier": 0.6159781521863853,
+      "draw_recall": 0.0
+    },
+    {
+      "model": "Poisson goal model",
+      "n": 380,
+      "accuracy": 0.4710526315789474,
+      "log_loss": 1.0279800685517548,
+      "brier": 0.6172298043981007,
+      "draw_recall": 0.0
+    }
+  ],
+  "holdout_ci": [
+    0.4173064304461942,
+    0.5523592751149808
+  ],
+  "calibration": [
+    {
+      "outcome": "Home",
+      "bins": [
+        {
+          "predicted": 0.08942233317507073,
+          "observed": 0.0,
+          "n": 2
+        },
+        {
+          "predicted": 0.17051411318888207,
+          "observed": 0.13636363636363635,
+          "n": 22
+        },
+        {
+          "predicted": 0.255686384396863,
+          "observed": 0.23728813559322035,
+          "n": 59
+        },
+        {
+          "predicted": 0.35660713192718263,
+          "observed": 0.41975308641975306,
+          "n": 81
+        },
+        {
+          "predicted": 0.45099489804158527,
+          "observed": 0.3723404255319149,
+          "n": 94
+        },
+        {
+          "predicted": 0.5478901078356507,
+          "observed": 0.5666666666666667,
+          "n": 60
+        },
+        {
+          "predicted": 0.6507342053038362,
+          "observed": 0.6875,
+          "n": 48
+        },
+        {
+          "predicted": 0.7454321658413018,
+          "observed": 0.5454545454545454,
+          "n": 11
+        },
+        {
+          "predicted": 0.8143475971040122,
+          "observed": 1.0,
+          "n": 3
+        }
+      ]
+    },
+    {
+      "outcome": "Draw",
+      "bins": [
+        {
+          "predicted": 0.17728310235069783,
+          "observed": 0.23076923076923078,
+          "n": 39
+        },
+        {
+          "predicted": 0.24327137262153267,
+          "observed": 0.2785923753665689,
+          "n": 341
+        }
+      ]
+    },
+    {
+      "outcome": "Away",
+      "bins": [
+        {
+          "predicted": 0.073280408605122,
+          "observed": 0.0,
+          "n": 10
+        },
+        {
+          "predicted": 0.15315418501162864,
+          "observed": 0.10606060606060606,
+          "n": 66
+        },
+        {
+          "predicted": 0.254366369415302,
+          "observed": 0.2647058823529412,
+          "n": 102
+        },
+        {
+          "predicted": 0.35112166168358894,
+          "observed": 0.3333333333333333,
+          "n": 93
+        },
+        {
+          "predicted": 0.44903284416289363,
+          "observed": 0.3508771929824561,
+          "n": 57
+        },
+        {
+          "predicted": 0.5474067825422768,
+          "observed": 0.5405405405405406,
+          "n": 37
+        },
+        {
+          "predicted": 0.6329305316037789,
+          "observed": 0.5833333333333334,
+          "n": 12
+        },
+        {
+          "predicted": 0.7332907006038406,
+          "observed": 0.6666666666666666,
+          "n": 3
+        }
+      ]
+    }
+  ],
+  "schedule": "Monthly expanding-window refit; settings frozen before holdout; prior completed dates only",
+  "brier_definition": "Mean of sum of squared errors across H, D, A (range 0 to 2)",
+  "recent_check": {
+    "model": "Later available results",
+    "n": 50,
+    "accuracy": 0.48,
+    "log_loss": 1.0288579222414354,
+    "brier": 0.6142901037023605,
+    "draw_recall": 0.0,
+    "start": "2026-08-21",
+    "end": "2026-09-20"
+  }
+}

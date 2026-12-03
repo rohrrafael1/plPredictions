@@ -1,0 +1,108 @@
+{
+  "test_season": "2025-26",
+  "validation_seasons": [
+    "2023-24",
+    "2024-25"
+  ],
+  "logistic": {
+    "kind": "logistic",
+    "C": 0.1,
+    "half_life": 1460
+  },
+  "goal": {
+    "kind": "goal",
+    "half_life": 365,
+    "ridge": 0.005
+  },
+  "logistic_weight": 0.5,
+  "selected_model": "Ensemble (50% logistic / 50% Poisson)",
+  "validation_log_loss": 0.9592921523467438,
+  "candidates": [
+    {
+      "config": {
+        "kind": "logistic",
+        "C": 0.1,
+        "half_life": 730
+      },
+      "log_loss": 0.9653415594523744
+    },
+    {
+      "config": {
+        "kind": "logistic",
+        "C": 0.1,
+        "half_life": 1460
+      },
+      "log_loss": 0.9629579270394788
+    },
+    {
+      "config": {
+        "kind": "logistic",
+        "C": 1.0,
+        "half_life": 730
+      },
+      "log_loss": 0.9656102582858535
+    },
+    {
+      "config": {
+        "kind": "logistic",
+        "C": 1.0,
+        "half_life": 1460
+      },
+      "log_loss": 0.963140485314623
+    },
+    {
+      "config": {
+        "kind": "goal",
+        "half_life": 365,
+        "ridge": 0.005
+      },
+      "log_loss": 0.9609623789670498
+    },
+    {
+      "config": {
+        "kind": "goal",
+        "half_life": 365,
+        "ridge": 0.02
+      },
+      "log_loss": 0.9658494814333509
+    },
+    {
+      "config": {
+        "kind": "goal",
+        "half_life": 730,
+        "ridge": 0.005
+      },
+      "log_loss": 0.9719216396184632
+    },
+    {
+      "config": {
+        "kind": "goal",
+        "half_life": 730,
+        "ridge": 0.02
+      },
+      "log_loss": 0.9769541734848188
+    }
+  ],
+  "blends": [
+    {
+      "log_loss": 0.9609623789670498,
+      "logistic_weight": 0
+    },
+    {
+      "log_loss": 0.9594786249342647,
+      "logistic_weight": 0.25
+    },
+    {
+      "log_loss": 0.9592921523467438,
+      "logistic_weight": 0.5
+    },
+    {
+      "log_loss": 0.9604280468543326,
+      "logistic_weight": 0.75
+    },
+    {
+      "log_loss": 0.9629579270394788,
+      "logistic_weight": 1.0
+    }
+  ]
+}
