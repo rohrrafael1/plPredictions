@@ -12,7 +12,7 @@ python train.py --as-of 2026-11-10
 python -m unittest -v test_data test_features test_logistic test_poisson tests test_evaluation
 ```
 
-The command performs model selection, saves settings before computing test metrics, exports historical predictions, and finally fits a production snapshot. It also generates matchup report data for the dashboard planned for the final publication stage. It does not download results. Generated model files are local outputs, not prerequisites for reproducing this run. Load only trusted joblib files.
+The command performs model selection, saves settings before computing test metrics, exports historical predictions, and finally fits a production snapshot. It also generates matchup report data for the included offline dashboard. It does not download results. Generated model files are local outputs, not prerequisites for reproducing this run. Load only trusted joblib files.
 
 ## Chronology and selection
 

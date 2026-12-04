@@ -4,7 +4,17 @@ A personal research project estimating Premier League home-win, draw, and away-w
 
 ## Current status
 
-This repository is being published in reviewed stages from an existing implementation. It now includes data and provenance, chronological features, logistic and Poisson models, baselines, the combined ensemble, monthly walk-forward evaluation, and exported historical predictions. **The dashboard is planned for the final publication stage.**
+The seven-stage publication is complete: data and provenance, chronological features, logistic and Poisson models, baselines, the combined ensemble, monthly walk-forward evaluation, exported historical predictions, and an offline dashboard.
+
+## Open the dashboard
+
+Download or clone this repository and open `dashboard.html` in your browser. It works offline without Python or a server; GitHub's file view displays the source instead of running it. The report is a historical November 10, 2026 snapshot with completed results only through September 20, 2026.
+
+![Offline matchup explorer and historical evaluation](docs/dashboard.png)
+
+To regenerate the dashboard from the included report without retraining, run `python build_dashboard.py`. To recreate the saved ensemble first, set up the environment below and run `python train.py --as-of 2026-11-10`. Then predict an independent matchup with `python predict.py --home Arsenal --away Chelsea --date 2026-11-21`, or pass `--fixtures my-fixtures.csv --output work/predictions.csv` using CSV columns `date,home,away`. Dates must follow the saved fitting date. Generated model files are not committed; load only trusted joblib files.
+
+The optional Windows helper `Refresh model.ps1` uses `.venv` or Python on your PATH. By default it downloads current upstream data and refits; this replaces the historical snapshot and can change evaluation splits. Use `powershell -File ".\Refresh model.ps1" -Offline -AsOf 2026-11-10` for the included historical data. No refresh is scheduled by this repository.
 
 See [EVALUATION.md](EVALUATION.md) for reproduction commands, chronology, results, and limitations. The original historical experiment has been reproduced; these are not new untouched test results.
 
@@ -50,7 +60,7 @@ On macOS or Linux:
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-The pinned versions record the original implementation's environment. A fresh installation has not yet been verified for this publication. The final stage will include a clean-environment reproduction check. No local app installation or machine-specific library path is required by these instructions.
+The pinned versions record the original implementation's environment. See VERIFICATION.md for the final clean-environment reproduction check. No local app installation or machine-specific library path is required by these instructions.
 
 ## Prepare and verify data
 
@@ -61,7 +71,7 @@ python -m unittest -v test_data
 python download_data.py --offline --as-of 2026-11-10
 ```
 
-The first command checks parsing, missing results, duplicate/invalid inputs, offline behavior, source checksums, and agreement between raw snapshots and normalized rows. The second rebuilds `data/matches.csv` from the included raw snapshots without accessing the network. It also writes `data/manifest.json`, retaining recorded retrieval timestamps for unchanged source files. Both commands were checked with Python 3.12 and pandas 3.0.1; a fresh full dependency installation remains pending.
+The first command checks parsing, missing results, duplicate/invalid inputs, offline behavior, source checksums, and agreement between raw snapshots and normalized rows. The second rebuilds `data/matches.csv` from the included raw snapshots without accessing the network. It also writes `data/manifest.json`, retaining recorded retrieval timestamps for unchanged source files. Both commands were checked with Python 3.12 and pandas 3.0.1; see VERIFICATION.md for the final full-environment check.
 
 To fetch the current upstream archive instead:
 
@@ -97,7 +107,7 @@ python logistic_model.py --as-of 2026-11-10 --output work/logistic.joblib
 python -m unittest -v test_data test_features test_logistic
 ```
 
-This fits an Elo-plus-form multinomial logistic model, an Elo-only logistic baseline, and an add-one-smoothed outcome-frequency baseline. It saves a local snapshot with team history. The first two seasons initialize features; parameter fitting begins in 2012/13. This command uses inherited settings (`C=0.1`, 1,460-day half-life for the full model; `C=1`, the same half-life for Elo-only). It does **not** rerun validation, select settings, or evaluate historical predictive accuracy. The models are snapshots, separate from the ensemble evaluation to be published later.
+This fits an Elo-plus-form multinomial logistic model, an Elo-only logistic baseline, and an add-one-smoothed outcome-frequency baseline. It saves a local snapshot with team history. The first two seasons initialize features; parameter fitting begins in 2012/13. This command uses inherited settings (`C=0.1`, 1,460-day half-life for the full model; `C=1`, the same half-life for Elo-only). It does **not** rerun validation, select settings, or evaluate historical predictive accuracy. The models are snapshots, separate from the ensemble evaluation described in EVALUATION.md.
 
 To also predict a fixture CSV with `date,season,home,away` columns:
 

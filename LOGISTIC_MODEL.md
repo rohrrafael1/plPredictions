@@ -41,4 +41,4 @@ This hypothetical historical-date example uses the included stale snapshot and d
 
 ## Evaluation boundary
 
-These probabilities are logistic-only or baseline forecasts, not the original 50/50 ensemble and not expected goals. This stage performs no accuracy comparison, validation sweep, calibration assessment, or walk-forward backtest. The later evaluation stage will keep hyperparameter selection separate from the already-inspected holdout and retain the original monthly chronology.
+These probabilities are logistic-only or baseline forecasts, not the original 50/50 ensemble and not expected goals. This stage performs no accuracy comparison, validation sweep, calibration assessment, or walk-forward backtest. See EVALUATION.md for the reproduced ensemble evaluation and original monthly chronology.
